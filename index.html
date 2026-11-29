@@ -11,6 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="toolkit.css">
 <title>BER Site Survey</title>
 <style>.offline-badge{font:600 12px/1 var(--f-body,system-ui);padding:5px 8px;border-radius:999px;white-space:nowrap}.offline-badge.ok{background:var(--accent-soft,#d6ede1);color:var(--accent,#0b7a45)}.offline-badge.wait{background:var(--warn-soft,#fdebd9);color:var(--warn,#b54708)}</style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
@@ -1162,7 +1163,7 @@ function imgPut(id,d){
   imgCache.set(id,d);imgMissing.delete(id);
   return idbReq('images','readwrite',st=>st.put(d,id)).then(()=>true,()=>{imgCache.delete(id);return false});
 }
-const imgDel=id=>{imgCache.delete(id);try{localStorage.removeItem(IMGK(id))}catch(e){}if(IDB.db)idbReq('images','readwrite',st=>st.delete(id)).catch(()=>{})};
+const imgDel=id=>{imgCache.delete(id);try{localStorage.removeItem(IMGK(id));localStorage.removeItem('ber-sketch-'+id)}catch(e){}if(IDB.db){idbReq('images','readwrite',st=>st.delete(id)).catch(()=>{});idbReq('kv','readwrite',st=>st.delete('sketch-'+id)).catch(()=>{})}};
 // load the open survey's photos into memory; photos of other surveys are let go
 async function imgEnsure(s){
   if(!IDB.db)return;
@@ -1236,7 +1237,8 @@ function viewImage(m,i){
   const close=()=>{v.remove();render()};
   const v=el('div',{class:'pview',role:'dialog','aria-label':imgLabel(m,i),onclick:e=>{if(e.target===v)close()}},
     d?el('img',{src:d,alt:imgLabel(m,i)}):null,el('div',{class:'cap'},imgLabel(m,i)),
-    el('div',{class:'row'},el('button',{class:'btn small',onclick:()=>copyImage(m.id)},'Copy image'),
+    m.label?el('div',{class:'tk-lbl'},Object.entries(m.label).map(([k,x])=>k+': '+x).join(' · ')):null,
+    el('div',{class:'row'},m.sketch&&window.BERTK?el('button',{class:'btn small',onclick:()=>{v.remove();window.BERTK.editSketch(m.id)}},'Edit sketch'):null,el('button',{class:'btn small',onclick:()=>copyImage(m.id)},'Copy image'),
       armButton('Delete',()=>{imgDel(m.id);s.images.splice(s.images.indexOf(m),1);save();v.remove();render()}),
       el('button',{class:'btn small',onclick:close},'Close')));
   document.body.append(v);
@@ -1784,6 +1786,8 @@ function idbOpen(){return new Promise((res,rej)=>{if(!window.indexedDB)return re
   r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('blocked'));setTimeout(()=>rej(new Error('timeout')),5000)})}
 function idbReq(store,mode,fn){return new Promise((res,rej)=>{const t=IDB.db.transaction(store,mode),st=t.objectStore(store);let out;const q=fn(st);if(q)q.onsuccess=()=>{out=q.result};t.oncomplete=()=>res(out);t.onerror=t.onabort=()=>rej(t.error||new Error('IndexedDB'))})}
 const stamp=raw=>{try{return (JSON.parse(raw)||{}).savedAt||0}catch(e){return 0}};
+// the Survey Toolkit (toolkit.js) uses these; it never changes survey answers
+window.BER={cur,save,render,toast,el,uid,shrink,imgPut,imgGet,idbReq,IDB,db:()=>db,secName:id=>(SECTIONS.find(x=>x.id===id)||{}).name||''};
 load();render();
 (async()=>{
   try{IDB.db=await idbOpen()}catch(e){return}
@@ -1797,6 +1801,7 @@ load();render();
 })();
 })();
 </script>
+<script src="toolkit.js"></script>
 
 <script>
 // register straight away and show whether this device has the app saved for use with no signal
