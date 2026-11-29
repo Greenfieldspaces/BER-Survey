@@ -1,0 +1,1221 @@
+{
+ "format": "ber-survey-deap",
+ "version": 1,
+ "exported": "2026-11-23T22:22:15.005Z",
+ "survey": {
+  "name": "Test house 1",
+  "eircode": "A00 T001",
+  "mprn": "",
+  "date": "2026-11-19"
+ },
+ "screens": [
+  {
+   "id": "details",
+   "tab": "details",
+   "sub": null,
+   "name": "Dwelling details",
+   "fields": [
+    {
+     "key": "details.address",
+     "label": "Property address",
+     "kind": "text",
+     "value": "Test house 1"
+    },
+    {
+     "key": "details.eircode",
+     "label": "Eircode",
+     "kind": "text",
+     "value": "A00 T001"
+    },
+    {
+     "key": "details.county",
+     "label": "County",
+     "kind": "text",
+     "value": "Dublin"
+    },
+    {
+     "key": "details.dtype",
+     "label": "Dwelling type",
+     "kind": "select",
+     "value": "Semi-detached house",
+     "options": [
+      "Ground-floor apartment",
+      "Mid-floor apartment",
+      "Top-floor apartment",
+      "End of terrace house",
+      "Mid-terrace house",
+      "Semi-detached house",
+      "Detached house",
+      "Maisonette",
+      "Basement apartment"
+     ]
+    },
+    {
+     "key": "details.year",
+     "label": "Dwelling age (year built)",
+     "kind": "num",
+     "value": "2005"
+    },
+    {
+     "key": "details.ext",
+     "label": "Is there an extension?",
+     "kind": "yn",
+     "value": "Yes"
+    },
+    {
+     "key": "details.extyear",
+     "label": "Extension age (year built)",
+     "kind": "text",
+     "value": "2021"
+    },
+    {
+     "key": "details.storeys",
+     "label": "No. of storeys",
+     "kind": "num",
+     "value": "2"
+    },
+    {
+     "key": "details.purpose",
+     "label": "Purpose of rating",
+     "kind": "select",
+     "value": "Grant support",
+     "options": [
+      "Sale",
+      "Letting",
+      "Grant support",
+      "New dwelling for owner occupation",
+      "Other"
+     ]
+    },
+    {
+     "key": "details.rtype",
+     "label": "Type of rating",
+     "kind": "select",
+     "value": "Existing",
+     "options": [
+      "Existing",
+      "Provisional",
+      "New final"
+     ]
+    },
+    {
+     "key": "details.date",
+     "label": "Date of survey",
+     "kind": "date",
+     "value": "2026-11-19"
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "dims",
+   "tab": "building",
+   "sub": "dims",
+   "name": "Floors",
+   "fields": [
+    {
+     "key": "dims.calc.total-floor-area",
+     "label": "Total floor area",
+     "kind": "num",
+     "value": "128.28"
+    },
+    {
+     "key": "dims.calc.volume",
+     "label": "Volume",
+     "kind": "num",
+     "value": "307.87"
+    },
+    {
+     "key": "dims.living",
+     "label": "Living area m\u00b2",
+     "kind": "num",
+     "value": "40"
+    },
+    {
+     "key": "dims.calc.living-area-fraction",
+     "label": "Living area fraction",
+     "kind": "num",
+     "value": "0.312"
+    }
+   ],
+   "tables": [
+    {
+     "key": "dims.storeys",
+     "title": "Storeys",
+     "columns": [
+      {
+       "key": "level",
+       "label": "Level",
+       "kind": "select"
+      },
+      {
+       "key": "area",
+       "label": "Floor area m\u00b2",
+       "kind": "num"
+      },
+      {
+       "key": "height",
+       "label": "Storey height m",
+       "kind": "num"
+      }
+     ],
+     "rows": [
+      [
+       "Ground floor",
+       "79.4",
+       "2.4"
+      ],
+      [
+       "First floor",
+       "48.88",
+       "2.4"
+      ]
+     ]
+    },
+    {
+     "key": "dims.floors",
+     "title": "Heat loss floors",
+     "columns": [
+      {
+       "key": "part",
+       "label": "Part of house",
+       "kind": "select"
+      },
+      {
+       "key": "type",
+       "label": "Floor type",
+       "kind": "select"
+      },
+      {
+       "key": "area",
+       "label": "Area m\u00b2",
+       "kind": "num"
+      },
+      {
+       "key": "perim",
+       "label": "Exposed perimeter m",
+       "kind": "num"
+      },
+      {
+       "key": "ins",
+       "label": "Insulation mm",
+       "kind": "num"
+      },
+      {
+       "key": "u",
+       "label": "U-value (if known)",
+       "kind": "num"
+      },
+      {
+       "key": "ev",
+       "label": "Evidence",
+       "kind": "select"
+      }
+     ],
+     "rows": [
+      [
+       "Original",
+       "Solid ground floor",
+       "49.4",
+       "14.7",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Extension 1",
+       "Solid ground floor",
+       "30",
+       "16.72",
+       "",
+       "",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "roofs",
+   "tab": "building",
+   "sub": "roofs",
+   "name": "Roofs",
+   "fields": [],
+   "tables": [
+    {
+     "key": "roofs.roofs",
+     "title": "Roofs",
+     "columns": [
+      {
+       "key": "part",
+       "label": "Part of house",
+       "kind": "select"
+      },
+      {
+       "key": "type",
+       "label": "Roof type",
+       "kind": "select"
+      },
+      {
+       "key": "attic",
+       "label": "Attic space",
+       "kind": "select"
+      },
+      {
+       "key": "area",
+       "label": "Area m\u00b2",
+       "kind": "num"
+      },
+      {
+       "key": "ins",
+       "label": "Insulation mm",
+       "kind": "num"
+      },
+      {
+       "key": "mat",
+       "label": "Insulation type",
+       "kind": "select"
+      },
+      {
+       "key": "u",
+       "label": "U-value (if known)",
+       "kind": "num"
+      },
+      {
+       "key": "ev",
+       "label": "Evidence",
+       "kind": "select"
+      }
+     ],
+     "rows": [
+      [
+       "Original",
+       "Pitched, insulated at joists",
+       "",
+       "49",
+       "200",
+       "Mineral wool",
+       "",
+       "Photo taken"
+      ],
+      [
+       "Extension 1",
+       "Pitched, insulated at rafters",
+       "",
+       "26.34",
+       "",
+       "PIR / PUR board",
+       "",
+       ""
+      ],
+      [
+       "Extension 1",
+       "Pitched, insulated at joists",
+       "",
+       "4",
+       "200",
+       "Mineral wool",
+       "",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "walls",
+   "tab": "building",
+   "sub": "walls",
+   "name": "Walls",
+   "fields": [
+    {
+     "key": "walls.type.unknown.net",
+     "group": "Unknown",
+     "label": "Net area",
+     "kind": "num",
+     "value": "68.15"
+    },
+    {
+     "key": "walls.type.unknown.cons",
+     "group": "Unknown",
+     "label": "Construction",
+     "kind": "select",
+     "value": "Unknown",
+     "options": [
+      "Unknown",
+      "Cavity, unfilled",
+      "Cavity, filled",
+      "Solid masonry",
+      "Hollow block",
+      "Stone",
+      "Timber frame",
+      "Steel frame",
+      "Other"
+     ]
+    },
+    {
+     "key": "walls.type.unknown.ins",
+     "group": "Unknown",
+     "label": "Added insulation",
+     "kind": "select",
+     "value": "Unknown",
+     "options": [
+      "Unknown",
+      "None",
+      "Cavity fill (pumped bead / fibre)",
+      "Internal dry-lining",
+      "External insulation",
+      "Built-in insulation (new build)"
+     ]
+    },
+    {
+     "key": "walls.type.extension-2021.net",
+     "group": "extension 2021",
+     "label": "Net area",
+     "kind": "num",
+     "value": "35.13"
+    },
+    {
+     "key": "walls.type.extension-2021.cons",
+     "group": "extension 2021",
+     "label": "Construction",
+     "kind": "select",
+     "value": "Unknown",
+     "options": [
+      "Unknown",
+      "Cavity, unfilled",
+      "Cavity, filled",
+      "Solid masonry",
+      "Hollow block",
+      "Stone",
+      "Timber frame",
+      "Steel frame",
+      "Other"
+     ]
+    },
+    {
+     "key": "walls.type.extension-2021.ins",
+     "group": "extension 2021",
+     "label": "Added insulation",
+     "kind": "select",
+     "value": "Unknown",
+     "options": [
+      "Unknown",
+      "None",
+      "Cavity fill (pumped bead / fibre)",
+      "Internal dry-lining",
+      "External insulation",
+      "Built-in insulation (new build)"
+     ]
+    },
+    {
+     "key": "walls.type.extension-2021.year",
+     "group": "extension 2021",
+     "label": "Year built",
+     "kind": "text",
+     "value": "2021"
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "openings",
+   "tab": "building",
+   "sub": "openings",
+   "name": "Windows & doors",
+   "fields": [
+    {
+     "key": "openings.glazing",
+     "label": "Glazing type",
+     "kind": "select",
+     "value": "Double",
+     "options": [
+      "Single",
+      "Double",
+      "Double low-E",
+      "Triple",
+      "Triple low-E",
+      "Secondary glazing"
+     ]
+    },
+    {
+     "key": "openings.frame",
+     "label": "Frame",
+     "kind": "select",
+     "value": "PVC",
+     "options": [
+      "PVC",
+      "Wood",
+      "Metal",
+      "Metal with thermal break",
+      "Composite"
+     ]
+    },
+    {
+     "key": "openings.gap",
+     "label": "Gap",
+     "kind": "select",
+     "value": "16 mm or more",
+     "options": [
+      "6 mm",
+      "12 mm",
+      "16 mm or more"
+     ]
+    },
+    {
+     "key": "openings.doortype",
+     "label": "Door type",
+     "kind": "select",
+     "value": "Composite",
+     "options": [
+      "Solid wood",
+      "Half glazed",
+      "Fully glazed",
+      "PVC",
+      "Composite",
+      "Insulated steel"
+     ]
+    },
+    {
+     "key": "openings.door_u",
+     "label": "U-value",
+     "kind": "num",
+     "value": "1.4"
+    },
+    {
+     "key": "openings.op_total",
+     "label": "Total openings",
+     "kind": "num",
+     "value": "15"
+    },
+    {
+     "key": "openings.op_strip",
+     "label": "Openings draught stripped",
+     "kind": "num",
+     "value": "14"
+    },
+    {
+     "key": "openings.calc.draught-stripped",
+     "label": "Draught stripped",
+     "kind": "num",
+     "value": "14 of 15 (93%)"
+    }
+   ],
+   "tables": [
+    {
+     "key": "openings.openings-by-orientation",
+     "title": "Openings by orientation (for DEAP)",
+     "columns": [
+      {
+       "key": "faces",
+       "label": "Faces"
+      },
+      {
+       "key": "windows-m2",
+       "label": "Windows m\u00b2"
+      },
+      {
+       "key": "doors-m2",
+       "label": "Doors m\u00b2"
+      }
+     ],
+     "rows": [
+      [
+       "N",
+       "7.90",
+       "1.90"
+      ],
+      [
+       "S",
+       "8.40",
+       "0.00"
+      ],
+      [
+       "W",
+       "2.10",
+       "1.75"
+      ]
+     ]
+    },
+    {
+     "key": "openings.windows-for-deap",
+     "title": "Windows for DEAP (matching windows combined)",
+     "columns": [
+      {
+       "key": "faces",
+       "label": "Faces"
+      },
+      {
+       "key": "shading",
+       "label": "Shading"
+      },
+      {
+       "key": "glazing",
+       "label": "Glazing"
+      },
+      {
+       "key": "frame",
+       "label": "Frame"
+      },
+      {
+       "key": "gap",
+       "label": "Gap"
+      },
+      {
+       "key": "no",
+       "label": "No."
+      },
+      {
+       "key": "total-area-m2",
+       "label": "Total area m\u00b2"
+      },
+      {
+       "key": "windows",
+       "label": "Windows"
+      }
+     ],
+     "rows": [
+      [
+       "N",
+       "Average or Unknown",
+       "Double",
+       "PVC",
+       "16 mm or more",
+       "4",
+       "7.90",
+       "W 1,2,6,7"
+      ],
+      [
+       "S",
+       "Average or Unknown",
+       "Double",
+       "PVC",
+       "16 mm or more",
+       "3",
+       "8.40",
+       "W 4,5,10"
+      ],
+      [
+       "W",
+       "Average or Unknown",
+       "Double",
+       "PVC",
+       "16 mm or more",
+       "3",
+       "2.10",
+       "W 3,8,9"
+      ]
+     ]
+    },
+    {
+     "key": "openings.doors-for-deap",
+     "title": "Doors for DEAP (matching doors combined)",
+     "columns": [
+      {
+       "key": "door-type",
+       "label": "Door type"
+      },
+      {
+       "key": "u-value",
+       "label": "U-value"
+      },
+      {
+       "key": "no",
+       "label": "No."
+      },
+      {
+       "key": "total-area-m2",
+       "label": "Total area m\u00b2"
+      }
+     ],
+     "rows": [
+      [
+       "Composite",
+       "1.4",
+       "2",
+       "3.65"
+      ]
+     ]
+    },
+    {
+     "key": "openings.rooflights",
+     "title": "Roof lights",
+     "columns": [
+      {
+       "key": "w",
+       "label": "Width m",
+       "kind": "num"
+      },
+      {
+       "key": "h",
+       "label": "Height m",
+       "kind": "num"
+      },
+      {
+       "key": "qty",
+       "label": "Qty",
+       "kind": "num"
+      },
+      {
+       "key": "orient",
+       "label": "Faces",
+       "kind": "select"
+      },
+      {
+       "key": "pitch",
+       "label": "Pitch \u00b0",
+       "kind": "num"
+      }
+     ],
+     "rows": [
+      [
+       "1",
+       "1",
+       "2",
+       "",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vent",
+   "tab": "vent",
+   "sub": null,
+   "name": "Ventilation",
+   "fields": [
+    {
+     "key": "vent.flues",
+     "label": "Open flues",
+     "kind": "num",
+     "value": "1"
+    },
+    {
+     "key": "vent.fans",
+     "label": "Intermittent fans",
+     "kind": "num",
+     "value": "2"
+    },
+    {
+     "key": "vent.vents",
+     "label": "Background / passive vents",
+     "kind": "num",
+     "value": "4"
+    },
+    {
+     "key": "vent.lobby",
+     "label": "Draught lobby",
+     "kind": "yn",
+     "value": "No"
+    },
+    {
+     "key": "vent.tested",
+     "label": "Pressure test done",
+     "kind": "yn",
+     "value": "No"
+    },
+    {
+     "key": "vent.structure",
+     "label": "Structure type",
+     "kind": "select",
+     "value": "Masonry",
+     "options": [
+      "Masonry",
+      "Timber frame or steel frame"
+     ]
+    },
+    {
+     "key": "vent.susfloor",
+     "label": "Ground floor",
+     "kind": "select",
+     "value": "Solid",
+     "options": [
+      "Solid",
+      "Suspended, sealed",
+      "Suspended, unsealed"
+     ]
+    },
+    {
+     "key": "vent.hatches",
+     "label": "Attic hatches",
+     "kind": "num",
+     "value": "1"
+    },
+    {
+     "key": "vent.hatches_ds",
+     "label": "Attic hatches draught stripped",
+     "kind": "num",
+     "value": "0"
+    },
+    {
+     "key": "vent.sheltered",
+     "label": "Sheltered sides",
+     "kind": "select",
+     "value": "1",
+     "options": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4"
+     ]
+    },
+    {
+     "key": "vent.mech",
+     "label": "Ventilation method",
+     "kind": "select",
+     "value": "Natural ventilation",
+     "options": [
+      "Natural ventilation",
+      "Positive input from loft",
+      "Positive input from outside",
+      "Whole-house extract",
+      "Balanced, with heat recovery (MVHR)",
+      "Balanced, no heat recovery"
+     ]
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "heat",
+   "tab": "heat",
+   "sub": null,
+   "name": "Space heating",
+   "fields": [
+    {
+     "key": "heat.src",
+     "label": "Heat source",
+     "kind": "select",
+     "value": "Gas boiler",
+     "options": [
+      "Oil boiler",
+      "Gas boiler",
+      "LPG boiler",
+      "Solid fuel boiler",
+      "Biomass boiler",
+      "Heat pump, air to water",
+      "Heat pump, ground to water",
+      "Heat pump, exhaust air",
+      "Electric storage heaters",
+      "Direct electric heaters",
+      "Solid fuel stove with back boiler",
+      "Range cooker boiler",
+      "Group heating scheme",
+      "District heating scheme",
+      "CHP",
+      "None"
+     ]
+    },
+    {
+     "key": "heat.fuel",
+     "label": "Fuel",
+     "kind": "select",
+     "value": "Mains gas",
+     "options": [
+      "Heating oil",
+      "Mains gas",
+      "Bulk LPG",
+      "Bottled LPG",
+      "Electricity",
+      "Wood pellets (bags)",
+      "Wood pellets (bulk)",
+      "Wood logs",
+      "Wood chips",
+      "Coal",
+      "Anthracite",
+      "Smokeless fuel",
+      "Solid multi-fuel",
+      "Peat briquettes",
+      "Sod peat",
+      "None"
+     ]
+    },
+    {
+     "key": "heat.make",
+     "label": "Make & model",
+     "kind": "text",
+     "value": "Glow-worm Energy 30s"
+    },
+    {
+     "key": "heat.flue",
+     "label": "Flue type",
+     "kind": "select",
+     "value": "Open",
+     "options": [
+      "Open",
+      "Balanced",
+      "Fan assisted"
+     ]
+    },
+    {
+     "key": "heat.inside",
+     "label": "Boiler in heated space",
+     "kind": "yn",
+     "value": "Yes"
+    },
+    {
+     "key": "heat.emit",
+     "label": "Heat emitters",
+     "kind": "select",
+     "value": "Radiators",
+     "options": [
+      "Radiators",
+      "Underfloor heating",
+      "Radiators and underfloor",
+      "Fan coil units",
+      "Storage heaters",
+      "Room heaters",
+      "Warm air"
+     ]
+    },
+    {
+     "key": "heat.controls",
+     "label": "Controls present",
+     "kind": "multi",
+     "value": [
+      "Time switch",
+      "Programmer"
+     ],
+     "options": [
+      "Programmer",
+      "Time switch",
+      "Room thermostat",
+      "Programmable room thermostat",
+      "Cylinder thermostat",
+      "TRVs",
+      "Boiler interlock",
+      "Time and temperature zone control",
+      "Weather compensator",
+      "Load compensator",
+      "Delayed start thermostat",
+      "Flow switch",
+      "Bypass",
+      "Boiler energy manager"
+     ]
+    },
+    {
+     "key": "heat.pump",
+     "label": "Central heating pump",
+     "kind": "yn",
+     "value": "Yes"
+    },
+    {
+     "key": "heat.pump_in",
+     "label": "Pump in heated space",
+     "kind": "yn",
+     "value": "Yes"
+    },
+    {
+     "key": "heat.fluefan",
+     "label": "Gas boiler flue fan",
+     "kind": "yn",
+     "value": "Yes"
+    },
+    {
+     "key": "heat.sec",
+     "label": "Secondary system",
+     "kind": "select",
+     "value": "Gas fire",
+     "options": [
+      "None",
+      "Open fire in grate",
+      "Open fire with back boiler",
+      "Closed room heater",
+      "Gas fire",
+      "Electric heater",
+      "Flueless gas heater",
+      "Other"
+     ]
+    },
+    {
+     "key": "heat.secfuel",
+     "label": "Fuel",
+     "kind": "select",
+     "value": "Mains gas",
+     "options": [
+      "Heating oil",
+      "Mains gas",
+      "Bulk LPG",
+      "Bottled LPG",
+      "Electricity",
+      "Wood pellets (bags)",
+      "Wood pellets (bulk)",
+      "Wood logs",
+      "Wood chips",
+      "Coal",
+      "Anthracite",
+      "Smokeless fuel",
+      "Solid multi-fuel",
+      "Peat briquettes",
+      "Sod peat",
+      "None"
+     ]
+    },
+    {
+     "key": "heat.seceff",
+     "label": "Efficiency %",
+     "kind": "num",
+     "value": "10"
+    }
+   ],
+   "tables": []
+  },
+  {
+   "id": "water",
+   "tab": "water",
+   "sub": null,
+   "name": "Water heating",
+   "fields": [
+    {
+     "key": "water.src",
+     "label": "Water heat source",
+     "kind": "select",
+     "value": "Same as main space heating",
+     "options": [
+      "Same as main space heating",
+      "Secondary heating system",
+      "Electric immersion only",
+      "Instantaneous electric",
+      "Heat pump",
+      "Group heating scheme",
+      "Other"
+     ]
+    },
+    {
+     "key": "water.distloss",
+     "label": "Distribution losses",
+     "kind": "yn",
+     "value": "Yes"
+    },
+    {
+     "key": "water.storeloss",
+     "label": "Storage losses",
+     "kind": "yn",
+     "value": "Yes"
+    },
+    {
+     "key": "water.summer_imm",
+     "label": "Supplementary electric water heating in summer",
+     "kind": "yn",
+     "value": "Yes"
+    },
+    {
+     "key": "water.imm",
+     "label": "Immersion",
+     "kind": "select",
+     "value": "Dual",
+     "options": [
+      "None",
+      "Single",
+      "Dual"
+     ]
+    },
+    {
+     "key": "water.cyl",
+     "label": "Hot water cylinder",
+     "kind": "yn",
+     "value": "Yes"
+    },
+    {
+     "key": "water.vol",
+     "label": "Water storage volume L",
+     "kind": "num",
+     "value": "70"
+    },
+    {
+     "key": "water.cylins",
+     "label": "Insulation type",
+     "kind": "select",
+     "value": "Factory insulated",
+     "options": [
+      "Factory insulated",
+      "Loose jacket",
+      "None"
+     ]
+    },
+    {
+     "key": "water.cylmm",
+     "label": "Insulation thickness mm",
+     "kind": "num",
+     "value": "35"
+    },
+    {
+     "key": "water.indoors",
+     "label": "Storage indoors",
+     "kind": "yn",
+     "value": "Yes"
+    },
+    {
+     "key": "water.cylstat",
+     "label": "Cylinder thermostat",
+     "kind": "yn",
+     "value": "Yes"
+    },
+    {
+     "key": "water.primins",
+     "label": "Primary pipework insulated",
+     "kind": "select",
+     "value": "None",
+     "options": [
+      "None",
+      "First 1 m from cylinder",
+      "All accessible pipework",
+      "Fully insulated"
+     ]
+    },
+    {
+     "key": "water.primcirc",
+     "label": "Primary circuit",
+     "kind": "select",
+     "value": "Pumped",
+     "options": [
+      "Pumped",
+      "Gravity"
+     ]
+    },
+    {
+     "key": "water.septime",
+     "label": "Water separately timed",
+     "kind": "yn",
+     "value": "Yes"
+    },
+    {
+     "key": "water.baths",
+     "label": "Baths",
+     "kind": "num",
+     "value": "1"
+    },
+    {
+     "key": "water.solar",
+     "label": "Solar thermal panels",
+     "kind": "yn",
+     "value": "No"
+    }
+   ],
+   "tables": [
+    {
+     "key": "water.showers",
+     "title": "Showers",
+     "columns": [
+      {
+       "key": "type",
+       "label": "Shower type",
+       "kind": "select"
+      },
+      {
+       "key": "flow",
+       "label": "Flow l/min",
+       "kind": "num"
+      },
+      {
+       "key": "restrict",
+       "label": "Flow restrictor",
+       "kind": "select"
+      },
+      {
+       "key": "wwhr",
+       "label": "WWHR",
+       "kind": "select"
+      }
+     ],
+     "rows": [
+      [
+       "Pumped / power",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Pumped / power",
+       "",
+       "",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gen",
+   "tab": "gen",
+   "sub": null,
+   "name": "Renewables",
+   "fields": [
+    {
+     "key": "gen.battery",
+     "label": "Battery kWh",
+     "kind": "num",
+     "value": "10"
+    },
+    {
+     "key": "gen.wind",
+     "label": "Wind turbine",
+     "kind": "yn",
+     "value": "No"
+    },
+    {
+     "key": "gen.chp",
+     "label": "Micro-CHP",
+     "kind": "yn",
+     "value": "No"
+    }
+   ],
+   "tables": [
+    {
+     "key": "gen.pv",
+     "title": "PV arrays",
+     "columns": [
+      {
+       "key": "panels",
+       "label": "Number of panels",
+       "kind": "num"
+      },
+      {
+       "key": "wp",
+       "label": "Peak power per panel W",
+       "kind": "num"
+      },
+      {
+       "key": "kwp",
+       "label": "Array peak power kWp",
+       "kind": "num"
+      },
+      {
+       "key": "orient",
+       "label": "Orientation",
+       "kind": "select"
+      },
+      {
+       "key": "pitch",
+       "label": "Tilt \u00b0",
+       "kind": "num"
+      },
+      {
+       "key": "shade",
+       "label": "Overshading",
+       "kind": "select"
+      },
+      {
+       "key": "ev",
+       "label": "Evidence",
+       "kind": "select"
+      }
+     ],
+     "rows": [
+      [
+       "12",
+       "470",
+       "",
+       "SW",
+       "40",
+       "None or very little",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
