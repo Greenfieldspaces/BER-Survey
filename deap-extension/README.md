@@ -12,7 +12,7 @@ Fills the DEAP screen you have open at deap.seai.ie with the values from a BER S
 
 To update later, unzip the new version over the same folder and press the reload arrow on the extension's card in `chrome://extensions`.
 
-The extension has a fixed ID (`pimlmdoaefjfdbcccbijdeimiebpnkjp`), set by the `key` in manifest.json. Your settings, taught fields and remembered library picks are tied to that ID, so they survive if the folder is moved or renamed. If Chrome says a file is not found after a move, press **Remove** on the card and **Load unpacked** the folder from its new place; nothing is lost. Keep the `key` line when editing manifest.json.
+The extension has a fixed ID (`pimlmdoaefjfdbcccbijdeimiebpnkjp`), set by the `key` in manifest.json. Your settings, taught fields and remembered library picks are tied to that ID, so they survive if the folder is moved or renamed. If Chrome says a file is not found after a move, put the folder back where it was and press the reload arrow. Do not press **Remove** unless you have to: Remove deletes the extension's saved settings, taught fields and remembered library picks, whatever its ID. If you must Remove it, first press **Export** under **Remembered library picks**, then **Import** that file after **Load unpacked**. Keep the `key` line when editing manifest.json.
 
 ## Use it
 
@@ -42,6 +42,19 @@ With the survey loaded and the assessment open in DEAP, press **Start** under **
 - When it finishes, it lists what is left to check or do by hand, such as the boiler efficiency, which comes from the library item you picked.
 
 - Evidence photos: if the transfer file has your site photos and sketches (the app adds them unless you untick **Send the photos too**), the last step opens DEAP's Evidence screen and uploads them one at a time, named by their captions. If DEAP asks about a file, the panel says **Your turn**: fill it in and press SAVE in DEAP. Anything that does not upload is saved to your Downloads folder in "BER evidence - <survey name>" for you to drag onto "Drop file(s) here".
+
+## Check DEAP against the survey (0.13.0)
+
+After a transfer (or any time later), in DEAP press **Download**, then **Dwelling Report**, and drop that PDF on the side panel (or press **Choose PDF** under **Check DEAP against the survey**). The panel reads DEAP's own report of what it has saved and compares it with the loaded transfer file:
+
+- Survey details, total floor area, living area, storey areas and heights, volume.
+- Walls, roofs and floors row by row, matched on the description the transfer gave them (area, wall type, roof insulation, floor perimeter).
+- Doors (lines and total area) and windows by the way they face (lines and total area), as the report has no window descriptions.
+- Chimneys, flues, fans and vents, draught lobby, air tightness, openings, ventilation method.
+- Main heating efficiency, boiler make and model, secondary heat share and efficiency.
+- Cylinder volume and insulation, baths, showers, solar water, and whether DEAP has solar PV.
+
+Each one is **match**, **different**, **missing** (in the survey, not in DEAP), **extra** (in DEAP, not in the survey, or added twice) or **could not read**. Anything the report does not show is listed under **Not checked**. A value it could not read is never counted as a match. If the report's MPRN or Eircode is not the survey's, it says so and compares nothing. **Save check report** keeps a text copy. The check only reads the PDF: it never types, clicks or changes anything in DEAP, and the transfer itself is unchanged.
 
 It never presses Publish, Submit, Delete or Download. Untick any section that is already in DEAP so it is not added twice. **Stop** halts it at any point.
 

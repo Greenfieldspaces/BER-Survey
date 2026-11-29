@@ -22,7 +22,8 @@ async function init() {
   chrome.tabs.onActivated.addListener(() => findTab());
   document.addEventListener('dragover', e => { e.preventDefault(); const d = $('.drop'); if (d) d.classList.add('on') });
   document.addEventListener('dragleave', () => { const d = $('.drop'); if (d) d.classList.remove('on') });
-  document.addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) f.text().then(loadText) });
+  // a PDF dropped once a survey is loaded is DEAP's report for the check; anything else is a transfer file
+  document.addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (!f) return; if (st.survey && (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') && typeof readDeapReport === 'function') readDeapReport(f); else f.text().then(loadText) });
   await loadRec();
   await findTab();
   render();
@@ -317,7 +318,7 @@ function render() {
     const r = results[x.id], bad = r ? r.filter(q => /nomatch|norow|nooption|error/.test(q.status)).length : 0;
     return h('button', { 'aria-pressed': String(x.id === sc.id), onclick: () => { st.screen = x.id; save(); clearMarks(); render() } }, x.name, r ? h('span', { class: 'n' }, bad ? bad + ' left' : '✓') : null);
   })));
-  main.replaceChildren(transferCard(), screenCard(sc), recordCard(), toolsCard());
+  main.replaceChildren(...[transferCard(), typeof verifyCard === 'function' ? verifyCard() : null, screenCard(sc), recordCard(), toolsCard()].filter(Boolean));
 }
 function loadCard(first) {
   const ta = h('textarea', { placeholder: 'Or paste the transfer text here' });
