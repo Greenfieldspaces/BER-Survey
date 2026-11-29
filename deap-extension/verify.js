@@ -112,7 +112,8 @@ function compareReport(E, R) {
     });
     dv.forEach((d, i) => { if (!used.has(i)) put(section, d.desc || d.type || opt.one + ' ' + (i + 1), 'extra', '', opt.showD(d), path, 'In DEAP but not in the survey. Entered by hand, left from before, or added twice?') });
   };
-  const c = (label, sv, dv, how) => ({ label, sv: sv == null ? '' : String(sv), dv: dv == null ? '' : String(dv), ok: sv == null || String(sv) === '' ? true : how === 'text' ? textSame(sv, dv) : numSame(sv, dv, how) });
+  const UNIT = { area: ' m²', len: ' m', mm: ' mm' }, un = (x, how) => x == null || x === '' ? '' : String(x) + (UNIT[how] || '');
+  const c = (label, sv, dv, how) => ({ label, sv: un(sv, how), dv: un(dv, how), ok: sv == null || String(sv) === '' ? true : how === 'text' ? textSame(sv, dv) : numSame(sv, dv, how) });
   const m2 = x => x != null && x !== '' ? x + ' m²' : '';
   rowsBy(S.walls, 'building/walls', E.walls || [], R.walls, {
     one: 'wall', many: 'walls', name: s => s.name, show: s => m2(s.net), showD: d => m2(d.area),
