@@ -323,6 +323,9 @@ const DOOR_FIELDS=[S_('doortype','Door type',['Solid wood','Half glazed','Fully 
 const PART=S_('part','Part of house',['Original','Extension 1','Extension 2','Extension 3']);
 const SECTIONS=[
   {id:'details',name:'Dwelling details',groups:[
+    {title:'Job',fields:[
+      S_('berfor','BER for',['Bord Gáis','Switch','SSE','SP','Personal'],{noDeap:1}),
+      F('client','Customer name',{hint:'Optional, for invoicing'}),F('client_tel','Customer phone')]},
     {title:'Property',fields:[
       N('mprn','MPRN',{int:1}),
       F('_name','Property address',{wide:1}),
@@ -334,7 +337,7 @@ const SECTIONS=[
     {title:'Rating',fields:[
       S_('purpose','Purpose of rating',['Sale','Letting','Grant support','New dwelling for owner occupation','Other']),
       S_('rtype','Type of rating',['Existing','Provisional','New final']),
-      F('date','Date of survey',{type:'date'}),F('client','Client'),F('client_tel','Client phone'),
+      F('date','Date of survey',{type:'date'}),
       F('planning','Planning ref (new dwellings)')]},
     {title:'Sketches & photos',custom:'images'},
     {title:'Comment box',fields:[F('notes','Comments',{type:'textarea',wide:1})]}]},
@@ -545,9 +548,10 @@ async function copy(text,ta){
 }
 
 // ---- header ----
+const svLabel=s=>(s.name||'Untitled')+(s.data&&s.data.details&&s.data.details.berfor?' · '+s.data.details.berfor:'');
 function renderHeader(){
   const sel=$('#surveySel');sel.innerHTML='';
-  Object.values(db.surveys).sort((a,b)=>b.created-a.created).forEach(s=>sel.append(el('option',{value:s.id,selected:s.id===db.current},s.name||'Untitled')));
+  Object.values(db.surveys).sort((a,b)=>b.created-a.created).forEach(s=>sel.append(el('option',{value:s.id,selected:s.id===db.current},svLabel(s))));
   {const b=$('#leaveBadge'),s=cur(),k=s?leftCount(s):0;b.hidden=!s;b.className='leave-badge '+(k?'w':'ok');b.textContent=k?'⚠ '+k+' to do before you leave':'✓ Good to leave'}
   const tabs=$('#tabs');tabs.innerHTML='';
   SECTIONS.forEach(sec=>{const c=sec.util?0:filled(sec);tabs.append(el('button',{class:'tab',role:'tab','aria-selected':String(db.tab===sec.id),onclick:()=>{db.tab=sec.id;save();render();scrollTo(0,0)}},sec.name,c?el('span',{class:'cnt'},c):null))});
@@ -862,7 +866,7 @@ function reportModel(s){
   });
   return secs;
 }
-function reportHead(s){const d=s.data.details||{};return [['Survey',s.name||'Untitled'],['Eircode',d.eircode],['MPRN',d.mprn],['Survey date',d.date]].filter(x=>hasVal(x[1]))}
+function reportHead(s){const d=s.data.details||{};return [['Survey',s.name||'Untitled'],['BER for',d.berfor],['Customer',d.client],['Eircode',d.eircode],['MPRN',d.mprn],['Survey date',d.date]].filter(x=>hasVal(x[1]))}
 // HTML
 function tableEl(t){
   const tb=el('table',{class:'rtbl'},el('thead',null,el('tr',null,t.head.map((h,i)=>el('th',{class:t.num[i]?'n':null},h)))));
@@ -1343,7 +1347,7 @@ function fieldEl(f,d,key){
   let lab=el('label',{class:'label',for:id},f.label);
   const set=v=>{d[f.id]=v;save()};
   if(f.id==='_name'){
-    const s=cur();wrap.append(lab,el('input',{id,value:s.name,oninput:e=>{s.name=e.target.value;delete s.example;save();const o=$('#surveySel option[value="'+s.id+'"]');if(o)o.textContent=s.name||'Untitled'}}));return wrap;
+    const s=cur();wrap.append(lab,el('input',{id,value:s.name,oninput:e=>{s.name=e.target.value;delete s.example;save();const o=$('#surveySel option[value="'+s.id+'"]');if(o)o.textContent=svLabel(s)}}));return wrap;
   }
   let inp;
   if(f.type==='select'){
@@ -1383,7 +1387,7 @@ function listEl(f,d,key){
   return box;
 }
 // which cards get a Photo button, and the name a photo from that card starts with
-const NO_CAM=['Notes','Comment box','Property','Rating','Living area','Options','Storey heights and floor areas','Whole house','Thermal bridging','Thermal mass','Wind','Infiltration due to openings'];
+const NO_CAM=['Job','Notes','Comment box','Property','Rating','Living area','Options','Storey heights and floor areas','Whole house','Thermal bridging','Thermal mass','Wind','Infiltration due to openings'];
 const CAM_NAMES={'Controls and responsiveness':'Controls','Pumps and fans':'Pump','Secondary heating system':'Secondary heating','Storage':'Cylinder','Showers and baths':'Shower','Solar':'Solar panels','Solar PV':'PV panels','Heat loss floors':'Floor','Heat loss roofs':'Roof','Ventilation method':'Ventilation unit','Structural air tightness':'Air tightness cert','Windows/doors draught stripping':'Draught stripping','Roof lights':'Roof light'};
 function camWhere(key,title){
   if(NO_CAM.includes(title))return null;
@@ -1660,7 +1664,7 @@ function deapExport(s){
   const fromGroups=(x,groups,key)=>{
     const d=s.data[key]||{};
     groups.forEach(g=>(g.fields||[]).forEach(f=>{
-      if(f.show&&!f.show(d))return;
+      if(f.noDeap||(f.show&&!f.show(d)))return;
       if(f.type==='calc'){REPORT_CALCS[f.calc]().forEach(([k,v])=>x.fields.push({key:key+'.calc.'+slug(k),label:k,kind:'num',value:plainVal(v)}));return}
       if(f.id==='_name'){if(hasVal(s.name)&&!s.example)x.fields.push({key:key+'.address',label:f.label,kind:'text',value:s.name});return}
       const v=fieldVal(f,d,key,s);if(!hasVal(v))return;

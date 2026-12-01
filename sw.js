@@ -1,5 +1,5 @@
 // Offline support: keep the app and its fonts on the device so it opens with no signal
-const CACHE='ber-survey-v24';
+const CACHE='ber-survey-v25';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','jspdf.umd.min.js','jspdf.plugin.autotable.min.js','toolkit.js','toolkit.css'];
 // The label reader (about 7 MB) has its own store, kept across app updates so it is only downloaded once.
 // Change the name only when the files in ocr/ change.
