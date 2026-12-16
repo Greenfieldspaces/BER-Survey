@@ -479,7 +479,7 @@ function exampleSurvey(){
     blankWall({level:'Ground floor',name:'Ground floor',orient:'',L:'31.20',ops:[A({orient:'S',name:'Living',a:'2.16',shade:'Very Little'}),D({orient:'S',name:'Front door',a:'1.89'}),A({orient:'N',name:'Kitchen',a:'1.65',shade:'More Than Average',g:{glazing:'Single',frame:'Wood'}}),A({orient:'N',name:'Patio (glazed)',a:'3.78',shade:'Average or Unknown'})]}),
     blankWall({level:'Ground floor',name:'Ground floor',orient:'',type:'Semi-exposed wall',L:'3.00'}),
     blankWall({level:'First floor',name:'First floor',orient:'',L:'31.20',ops:[A({orient:'S',name:'Bedrooms',a:'1.44',qty:'2',shade:'Very Little'}),A({orient:'E',name:'Landing',a:'0.63',shade:'Average or Unknown'})]}),
-    blankWall({shape:'tri',name:'Gable top',orient:'',L:'8.40',apex:'2.60'})
+    blankWall({shape:'tri',name:'Gable top',orient:'',L:'8.40',peak:'5.05'})
   ];
   return s;
 }
@@ -499,7 +499,7 @@ function load(raw){
     if(d.details&&d.details.extyear&&!d.details.ext)d.details.ext='Yes';
     if(s.types&&!s.types.includes('Unknown'))s.types.push('Unknown');
     // new surveys used to start with an empty wall-by-wall line ("Front"), which showed as an older survey and hid the floor cards
-    if(Array.isArray(s.walls))s.walls=s.walls.filter(w=>w.level||w.shape==='tri'||w.rir||['L','H','area','apex'].some(k=>hasVal(w[k]))||(w.ops||[]).length);
+    if(Array.isArray(s.walls))s.walls=s.walls.filter(w=>w.level||w.shape==='tri'||w.rir||['L','H','area','apex','peak'].some(k=>hasVal(w[k]))||(w.ops||[]).length);
     migrateOps(s)});
   if(db.tab==='walls'){db.tab='building';db.sub='walls'}
   if(!SECTIONS.some(x=>x.id===db.tab))db.tab='details';
@@ -519,9 +519,32 @@ const cur=()=>db.surveys[db.current];
 // a wall with no height of its own takes the storey heights added up (room in roof and basement left out)
 const autoH=s=>(((s.data||{}).dims||{}).storeys||[]).filter(r=>!/roof|basement/i.test(r.level||'')).reduce((a,r)=>a+n(r.height),0);
 const wallH=w=>hasVal(w.H)?n(w.H):w.level?levelH(cur(),w.level):autoH(cur());
+// gable tops: the apex is measured from the top floor, and the wall up to that floor's room height is already in
+// the floor's own line, so the triangle is only what is above it. Older gable tops kept the triangle height in apex.
+const LVL=['Basement','Ground floor','First floor','Second floor','Third floor'];
+function topLine(s,w){
+  const ls=(s.walls||[]).filter(x=>x.level&&x.shape!=='tri'&&!x.rir&&!/basement/i.test(x.level));
+  if(!ls.length)return null;
+  const top=ls.map(x=>x.level).sort((a,b)=>LVL.indexOf(b)-LVL.indexOf(a))[0];
+  const on=ls.filter(x=>x.level===top);
+  return on.find(x=>x.type===w.type)||on[0];
+}
+const lineH=(s,x)=>hasVal(x.H)?n(x.H):x.level?levelH(s,x.level):0;
+const topH=w=>{const s=cur(),x=topLine(s,w);return x?lineH(s,x):0};
+const oldTri=w=>!hasVal(w.peak)&&hasVal(w.apex);
+const triH=w=>{if(oldTri(w))return n(w.apex);if(!hasVal(w.peak))return 0;const h=topH(w);return h?Math.max(0,n(w.peak)-h):0};
+function triCalc(w){
+  if(oldTri(w))return 'Triangle height '+f2(n(w.apex))+' (older survey) × '+f2(n(w.L))+' ÷ 2 = '+f2(gross(w))+'. Type the apex height from the floor to use the new way.';
+  if(!hasVal(w.peak))return 'Measure from the top floor level up to the apex. The room height is taken off for you.';
+  const x=topLine(cur(),w),h=topH(w);
+  if(!h)return 'Top floor room height not known. Fill it in on Dimensions or on the top floor line, so it can be taken off the apex height.';
+  const tri=n(w.peak)-h;
+  if(tri<=0)return 'Apex height is not above the '+x.level.toLowerCase()+' room height ('+f2(h)+').';
+  return f2(n(w.peak))+' − '+f2(h)+' '+x.level.toLowerCase()+' room height = '+f2(tri)+' × '+f2(n(w.L))+' ÷ 2 = '+f2(gross(w));
+}
 function gross(w){
   if(w.shape==='area')return n(w.area);
-  if(w.shape==='tri')return 0.5*n(w.L)*n(w.apex);
+  if(w.shape==='tri')return 0.5*n(w.L)*triH(w);
   const r=n(w.L)*wallH(w);
   return w.shape==='gable'?r+0.5*n(w.L)*n(w.apex):r;
 }
@@ -609,8 +632,9 @@ function lineEl(w,s,opts){
     out.push(el('div',{class:'fline'},fl('Wall type','wt-'+w.id,typeSel(w,s)),el('span',{class:'note',style:'align-self:center'},'Gable end from the room in roof (Roofs tab)'),grossEl(w)));
   }else if(w.shape==='tri'){
     out.push(el('div',{class:'fline'},fl('Wall type','wt-'+w.id,typeSel(w,s)),
-      fl('Width m','wl-'+w.id,numInput('wl-'+w.id,w.L,'Width',upd(w,'L'))),sym('×'),
-      fl('Height m','wp-'+w.id,numInput('wp-'+w.id,w.apex,'Height',upd(w,'apex'))),sym('÷ 2 ='),grossEl(w),delLine(w,s)));
+      fl('Width m','wl-'+w.id,numInput('wl-'+w.id,w.L,'Width',upd(w,'L'))),sym(''),
+      fl('Apex height from floor m','wp-'+w.id,numInput('wp-'+w.id,w.peak,'Apex height from floor',upd(w,'peak'))),sym(''),grossEl(w),delLine(w,s)));
+    out.push(el('div',{class:'note num tricalc','data-tricalc':w.id},triCalc(w)));
   }else{
     const hi=numInput('wh-'+w.id,w.H,'Room height',upd(w,'H')),ah=w.level?levelH(s,w.level):0;
     if(ah){hi.placeholder=f2(ah);hi.classList.add('auto')}
@@ -816,7 +840,7 @@ function wallsParts(s){
   const crow=types.map(t=>{const d=wt[t]||{};return [t,d.cons||'',d.thick||'',d.ins&&d.ins!=='None'?d.ins+(d.insmm?' '+d.insmm+' mm':''):(d.ins||''),d.year||'',d.u||'',d.ev||'']});
   if(crow.length){const head=['Wall type','Construction','Thickness mm','Insulation','Year built','U-value','Evidence'],num=[0,0,1,0,0,1,0];const keep=head.map((h,i)=>i<2||crow.some(r=>hasVal(r[i])));parts.push({table:{title:'Wall construction (for DEAP)',head:head.filter((h,i)=>keep[i]),num:num.filter((x,i)=>keep[i]),rows:crow.map(r=>r.filter((x,i)=>keep[i]))}})}
   parts.push({table:{title:'Walls measured (site record)',record:true,head:['Wall','Faces','Type','Size','Gross m²','Openings m²','Net m²'],num:[0,0,0,0,1,1,1],
-    rows:s.walls.map(w=>[w.name||'Wall',w.orient,w.type,w.shape==='area'?'area entered':w.shape==='tri'?f2(n(w.L))+' × '+f2(n(w.apex))+' ÷ 2':f2(n(w.L))+' × '+f2(wallH(w))+(w.shape==='gable'?' + gable '+f2(n(w.apex)):''),f2(gross(w)),f2(opsArea(w)),f2(net(w))])}});
+    rows:s.walls.map(w=>[w.name||'Wall',w.orient,w.type,w.shape==='area'?'area entered':w.shape==='tri'?f2(n(w.L))+' × '+f2(triH(w))+' ÷ 2':f2(n(w.L))+' × '+f2(wallH(w))+(w.shape==='gable'?' + gable '+f2(n(w.apex)):''),f2(gross(w)),f2(opsArea(w)),f2(net(w))])}});
   return parts;
 }
 function openingParts(s){
@@ -1762,6 +1786,7 @@ function refresh(){
   const s=cur();
   const ws=ids=>ids.split(' ').map(id=>s.walls.find(x=>x.id===id)).filter(Boolean);
   document.querySelectorAll('[data-gross]').forEach(e=>{const w=s.walls.find(x=>x.id===e.dataset.gross);if(w)e.textContent=f2(gross(w))});
+  document.querySelectorAll('[data-tricalc]').forEach(e=>{const w=s.walls.find(x=>x.id===e.dataset.tricalc);if(w)e.textContent=triCalc(w)});
   document.querySelectorAll('[data-gnet]').forEach(e=>e.textContent=f2(groupNet(ws(e.dataset.gnet))));
   document.querySelectorAll('[data-gcalc]').forEach(e=>e.textContent=groupCalc(ws(e.dataset.gcalc)));
   document.querySelectorAll('[data-bytype]').forEach(e=>e.replaceChildren(...byTypeRows(ws(e.dataset.bytype))));
